@@ -406,3 +406,8 @@ button.lrow:hover { background: var(--hover); }
   .acts .btn:first-child:not(.maps) { flex: 0 1 auto; overflow: hidden; }
   .acts .btn.maps { flex: none; }
 }
+@media (max-width: 899px) {
+  /* en móvil el botón de ruta dice solo el modo y el tiempo: "A pie · 8 min" */
+  .acts .btn:not(.maps) > span { font-size: 0; gap: 0; }
+  .acts .btn:not(.maps) small, .acts .btn:not(.maps) small.wrap { font-size: .84rem; font-weight: 600; color: inherit; overflow: visible; }
+}
