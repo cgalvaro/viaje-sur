@@ -126,7 +126,7 @@
   let frame = null; // encuadre inicial de la vista
   const anim = () => !still.matches;
   // margen del encuadre: en móvil deja sitio al botón “Ampliar” de abajo a la derecha
-  const padOpts = () => (mobile.matches ? { paddingTopLeft: [28, 72], paddingBottomRight: [28, 72] } : { paddingTopLeft: [64, 88], paddingBottomRight: [64, 72] });
+  const padOpts = () => (mobile.matches ? { paddingTopLeft: [56, 72], paddingBottomRight: [56, 84] } : { paddingTopLeft: [64, 88], paddingBottomRight: [64, 72] });
 
   const lineStyle = (mode, on, any) => {
     const c = css("--blue");
@@ -176,8 +176,10 @@
   const hotelBtn = $("#hotel");
   const setHotel = (d) => {
     const k = d && (d.sleep || DAYS.find((x) => x.n === d.n - 1)?.sleep);
-    hotelBtn.hidden = !k;
+    hotelBtn.hidden = !k; $("#hotel2").hidden = !k;
     if (!k) return;
+    $("#hotel2").href = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(PLACES[k].q)}`;
+    $("#hotel2").setAttribute("aria-label", `Ir al hotel: ${PLACES[k].name}`);
     hotelBtn.href = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(PLACES[k].q)}`;
     hotelBtn.querySelector("span").textContent = PLACES[k].name;
     hotelBtn.setAttribute("aria-label", `Ir al hotel: ${PLACES[k].name}`);
@@ -314,7 +316,7 @@
         const primary = (cur && cur.i === it.i) || (next && next.i === it.i);
         acts.push(`<a class="btn${primary ? " primary" : ""}" href="${gm.dir(it.legKeys, it.mode)}" target="_blank" rel="noopener">${ICON.route}<span>Cómo llegar<small class="wrap">${esc(how)}${meta ? ` · ${esc(meta)}` : ""}</small></span></a>`);
       }
-      if (k && !same) acts.push(`<a class="btn" href="${gm.place(k)}" target="_blank" rel="noopener">${ICON.pin}<span>Ver en Maps<small>${esc(PLACES[k].name)}</small></span></a>`);
+      if (k && !same) acts.push(`<a class="btn maps" href="${gm.place(k)}" target="_blank" rel="noopener">${ICON.pin}<span>Maps<small>${esc(PLACES[k].name)}</small></span></a>`);
       const tk = same ? null : thumbKey(it);
       const tm = toMin(it.t) == null ? `<span class="time word"><b>${esc(it.t)}</b></span>` : `<span class="time"><b>${esc(it.t)}</b>${it.e ? `<small>${esc(it.e)}</small>` : ""}</span>`;
       const via = it.stops.length > 1 ? `<p class="via">${it.stops.map((s) => `<span><i class="n${PLACES[s].hotel ? " h" : ""}">${d.num.get(s)}</i>${esc(PLACES[s].name)}</span>`).join("")}</p>` : "";
@@ -356,7 +358,7 @@
         ${nxt ? `<a class="next" href="#dia-${nxt.n}"><small>${nxt.dow} ${nxt.n} →</small>${esc(nxt.city)}</a>` : `<a class="next" href="#resumen"><small>Viaje →</small>Resumen</a>`}
       </nav>`;
     view.querySelectorAll(".it").forEach((li) => {
-      li.addEventListener("click", (e) => { if (!e.target.closest("a")) toggle(d, +li.dataset.i); });
+      li.addEventListener("click", (e) => { if (e.target.closest("a")) return; if (mobile.matches) { select(d, +li.dataset.i); openMap(); } else toggle(d, +li.dataset.i); });
       li.addEventListener("keydown", (e) => { if (e.target === li && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggle(d, +li.dataset.i); } });
     });
     bindNowCard(d);
@@ -444,19 +446,24 @@
 
   fitBtn.addEventListener("click", clearSel);
 
-  /* ---------- mapa grande en móvil ---------- */
+  /* ---------- móvil: el plan ocupa la pantalla; el mapa se abre con un botón ---------- */
   const sizeBtn = $("#size");
-  sizeBtn.addEventListener("click", () => {
-    const big = app.classList.toggle("big");
-    sizeBtn.setAttribute("aria-expanded", big);
-    sizeBtn.querySelector("span").textContent = big ? "Reducir" : "Ampliar";
-    setTimeout(() => {
-      map.invalidateSize();
-      if (state.sel != null && state.day) select(state.day, state.sel);
-      else if (frame) fitTo(frame, state.v === "all" ? 9 : 16);
-    }, anim() ? 320 : 0);
-  });
-  mobile.addEventListener?.("change", () => { syncZoomCtl(); setTimeout(() => map.invalidateSize(), 50); });
+  const openMap = () => {
+    if (!mobile.matches || app.classList.contains("mapopen")) return;
+    app.classList.add("mapopen");
+    map.invalidateSize();
+    if (state.sel != null && state.day) select(state.day, state.sel);
+    else if (frame) fitTo(frame, state.v === "all" ? 9 : 16);
+  };
+  const closeMap = () => {
+    app.classList.remove("mapopen");
+    const li = state.sel != null && view.querySelector(`.it[data-i="${state.sel}"]`);
+    if (li) li.scrollIntoView({ block: "center", behavior: "instant" });
+  };
+  sizeBtn.addEventListener("click", closeMap);
+  $("#openmap").addEventListener("click", openMap);
+  addEventListener("keydown", (e) => { if (e.key === "Escape") closeMap(); });
+  mobile.addEventListener?.("change", () => { app.classList.remove("mapopen"); syncZoomCtl(); setTimeout(() => map.invalidateSize(), 50); });
   dark.addEventListener?.("change", () => { setTiles(); go(state.v); });
 
   /* ---------- arranque y rutas (#resumen, #dia-N) ---------- */
