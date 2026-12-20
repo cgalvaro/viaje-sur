@@ -3,12 +3,12 @@
    Two quiet supporting colours carry meaning only: azulejo blue (routes, booked) and olive (gluten-free). */
 
 :root {
-  --bg: #fbf8f3; --bg-2: #f6f1e9; --surface: #fffdf9; --sunk: #f3ede4; --hover: #f5efe6;
-  --line: #ebe3d6; --line-2: #dcd1c0;
-  --text: #1f1a15; --ink: #17130f; --ink-2: #3f372e; --muted: #6b6155; --faint: #93887a;
+  --bg: #ffffff; --bg-2: #fafafa; --surface: #ffffff; --sunk: #f5f5f4; --hover: #f6f6f5;
+  --line: #ebebe9; --line-2: #dcdcd9;
+  --text: #1f1a15; --ink: #17130f; --ink-2: #3f372e; --muted: #6a6762; --faint: #918e88;
   --accent: #c4622d; --accent-2: #a14c1d; --accent-soft: #f8e9df;
   --blue: #1f5ea6; --blue-soft: #e6eef8; --olive: #55702a;
-  --btn: #17130f; --btn-text: #fffdf9; --btn-hover: #2e2721;
+  --btn: #17130f; --btn-text: #ffffff; --btn-hover: #2e2721;
   --display: "Inter Tight", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
   --sans: Inter, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
@@ -16,7 +16,7 @@
   --shadow-xs: 0 1px 1px rgba(40, 28, 16, .04);
   --shadow: 0 1px 2px rgba(40, 28, 16, .05), 0 8px 24px -14px rgba(40, 28, 16, .18);
   --shadow-lift: 0 1px 2px rgba(40, 28, 16, .06), 0 16px 36px -16px rgba(40, 28, 16, .28);
-  --nav: rgba(251, 248, 243, .84);
+  --nav: rgba(255, 255, 255, .84);
   --ease: cubic-bezier(.2, .8, .2, 1);
   --bar: 60px;
   color-scheme: light;
@@ -95,7 +95,8 @@ img { display: block; }
 .bn-media img { width: 100%; height: 100%; object-fit: cover; }
 .bn-media::after { content: ""; position: absolute; inset: 0;
   background: linear-gradient(0deg, rgba(22, 16, 10, .84) 0%, rgba(22, 16, 10, .55) 42%, rgba(22, 16, 10, .12) 78%, rgba(22, 16, 10, .04) 100%); }
-.bn-inner { display: flex; flex-direction: column; justify-content: flex-end; min-height: 320px; padding: 24px 28px 72px; }
+.bn-inner { display: flex; flex-direction: column; justify-content: flex-end; min-height: 320px; padding: 24px 28px 32px; }
+.banner:has(+ .lift) .bn-inner { padding-bottom: 72px; }
 .banner.no-photo .bn-inner { min-height: 0; padding-top: 40px; }
 .banner h1 { font-size: clamp(2.1rem, 3.6vw, 2.8rem); line-height: 1.02; letter-spacing: -.042em; margin: 10px 0 12px; text-wrap: balance; max-width: 18ch; }
 .banner.has-photo h1 { color: #fff; text-shadow: 0 1px 24px rgba(0, 0, 0, .25); }
@@ -253,7 +254,7 @@ button.lrow:hover { background: var(--hover); }
 .leaflet-bar a:hover { background: var(--hover) !important; }
 .leaflet-right .leaflet-control { margin-right: 12px; }
 .leaflet-bottom .leaflet-control-zoom { margin-bottom: 12px; }
-.leaflet-gl-layer { filter: sepia(.14) saturate(1.05); }
+
 @media (prefers-color-scheme: dark) { .leaflet-gl-layer { filter: sepia(.18) brightness(1.08); } }
 
 .mkwrap { background: none; border: 0; }
@@ -301,7 +302,8 @@ button.lrow:hover { background: var(--hover); }
 
   .col { padding: 0 16px; }
   .banner { margin: 0 -16px; border-radius: 0; box-shadow: none; }
-  .bn-inner { min-height: 232px; padding: 20px 20px 64px; }
+  .bn-inner { min-height: 232px; padding: 20px 20px 24px; }
+  .banner:has(+ .lift) .bn-inner { padding-bottom: 64px; }
   .banner h1 { font-size: 2.05rem; margin: 8px 0 8px; }
   .banner .lead { font-size: 1rem; }
   .lift { margin: -40px 0 0; }

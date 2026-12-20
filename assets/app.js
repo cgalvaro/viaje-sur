@@ -210,9 +210,7 @@
 
     view.innerHTML = `
       ${banner("day-all", `${TRIP.dates} · en coche desde Madrid`, "Córdoba, Sevilla y Cáceres", "Cinco días por el sur: Año Nuevo en Córdoba, dos noches en Sevilla y spa en Cáceres antes de volver.")}
-      <div class="lift">
-        ${t ? nowCard(today, t, true) : facts([["Días", "5"], ["Hoteles", "3"], ["En coche", kmTxt], ["Personas", "5 → 4"]])}
-      </div>
+      ${t ? `<div class="lift">${nowCard(today, t, true)}</div>` : ""}
       ${pending.length ? `<div class="callout">${ICON.alert}<span><b>Falta reservar:</b> ${pending.map((p) => `${esc(p.what)} (${esc(p.when.split(" · ")[1])})`).join(" y ")}, el lunes 4. Llamad al Hospes Palacio de Arenales.</span></div>` : ""}
       <section class="sec"><div class="sec-h"><h2>Plan por días</h2><span>Tocad un día</span></div>
         <div class="cards">${DAYS.map(dayCard).join("")}</div>
@@ -331,13 +329,7 @@
     const isToday = today?.n === d.n;
     view.innerHTML = `
       ${banner(`day-${d.n}`, `${d.dow} ${d.n} ene · ${d.city}`, d.title, d.lede)}
-      <div class="lift">
-        ${isToday ? nowCard(d, { cur, next }) : facts([
-          ["Empieza", first ? first.t : "—"],
-          pend.length ? ["Falta reservar", String(pend.length), "warn"] : ["Reservado", booked.length ? String(booked.length) : "Nada"],
-          ["Noche en", d.sleep ? PLACES[d.sleep].name : "Casa", "sm"],
-        ])}
-      </div>
+      ${isToday ? `<div class="lift">${nowCard(d, { cur, next })}</div>` : ""}
       ${d.alert ? `<div class="callout">${ICON.alert}<span><b>Falta reservar.</b> ${esc(d.alert)}</span></div>` : ""}
       <section class="sec" aria-label="Plan del día">
         ${groups.map((g) => `${g.h ? `<h2 class="tg-h">${esc(g.h)}</h2>` : ""}<ol class="titems">${g.items.map(itemHtml).join("")}</ol>`).join("")}
