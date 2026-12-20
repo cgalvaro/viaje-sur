@@ -383,7 +383,8 @@
       }).addTo(layer);
       m.on("click", () => {
         const cur = d.timed.find((x) => x.i === state.sel);
-        if (cur?.stops.includes(k)) return;
+        // segundo toque en el mismo número: encoge (o vuelve a abrir) la foto
+        if (cur?.stops.includes(k)) { m.getElement()?.querySelector(".mklabel.ph")?.classList.toggle("mini"); return; }
         const hit = d.timed.find((x) => x.stops[0] === k) || d.timed.find((x) => x.stops.includes(k));
         if (hit) select(d, hit.i, { scroll: true });
       });

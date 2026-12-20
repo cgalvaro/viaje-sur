@@ -417,3 +417,6 @@ button.lrow:hover { background: var(--hover); }
 .mklabel.ph img { display: block; width: 208px; height: 124px; object-fit: cover; }
 .mklabel.ph > span { display: flex; flex-direction: column; gap: 1px; padding: 8px 10px 9px; }
 .mklabel.ph b { font-weight: 600; }
+.mklabel.ph.mini { width: auto; border-radius: 10px; white-space: nowrap; }
+.mklabel.ph.mini img { display: none; }
+.mklabel.ph.mini > span { padding: 6px 10px; }
