@@ -424,7 +424,10 @@
     const k = it.stops.at(-1);
     const el = k && markers.get(k)?.getElement()?.firstChild;
     if (el) {
-      el.insertAdjacentHTML("beforeend", `<span class="mklabel">${esc(PLACES[k].name)}<small>${esc(when(it))}</small></span>`);
+      const ph = photo(k);
+      el.insertAdjacentHTML("beforeend", ph
+        ? `<span class="mklabel ph"><img src="${esc(ph.file)}" alt="${esc(ph.alt || "")}" style="object-position:${esc(ph.pos || "50% 50%")}" width="208" height="124"><span><b>${esc(PLACES[k].name)}</b><small>${esc(when(it))}</small></span></span>`
+        : `<span class="mklabel">${esc(PLACES[k].name)}<small>${esc(when(it))}</small></span>`);
       // etiqueta a la izquierda si el sitio queda en la mitad derecha del mapa
       // etiqueta bajo el marcador (o encima si está abajo), siempre dentro del mapa
       const place = () => {
@@ -432,7 +435,7 @@
         const pt = map.latLngToContainerPoint(PLACES[k].ll), sz = map.getSize(), lw = lab.offsetWidth;
         const left = Math.min(Math.max(8, pt.x - lw / 2), sz.x - lw - 8);
         lab.style.left = `${left - pt.x + 13}px`;
-        lab.classList.toggle("up", pt.y > sz.y - 110);
+        lab.classList.toggle("up", pt.y > sz.y - (ph ? 250 : 110) && pt.y > lab.offsetHeight + 50);
       };
       place();
       map.once("moveend", place);

@@ -411,3 +411,9 @@ button.lrow:hover { background: var(--hover); }
   .acts .btn:not(.maps) > span { font-size: 0; gap: 0; }
   .acts .btn:not(.maps) small, .acts .btn:not(.maps) small.wrap { font-size: .84rem; font-weight: 600; color: inherit; overflow: visible; }
 }
+
+/* etiqueta del marcador con foto */
+.mklabel.ph { padding: 0; width: 208px; max-width: none; gap: 0; border-radius: 14px; white-space: normal; }
+.mklabel.ph img { display: block; width: 208px; height: 124px; object-fit: cover; }
+.mklabel.ph > span { display: flex; flex-direction: column; gap: 1px; padding: 8px 10px 9px; }
+.mklabel.ph b { font-weight: 600; }
