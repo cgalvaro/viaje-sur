@@ -176,9 +176,7 @@ button.lrow:hover { background: var(--hover); }
 /* ---------- day timeline ---------- */
 .it { position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; grid-template-areas: "time body thumb" "time acts acts"; gap: 0 14px; padding: 16px 16px 16px 14px; cursor: pointer; transition: background-color .15s; scroll-margin-top: calc(var(--bar) + 16px); }
 .it:hover { background: var(--hover); }
-.it::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: transparent; }
 .it.on { background: color-mix(in srgb, var(--accent-soft) 70%, var(--surface)); }
-.it.on::before { background: var(--accent); }
 .it:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 0; }
 .time { grid-area: time; display: flex; flex-direction: column; padding-top: 1px; }
 .time b { font: 600 1.14rem/1.2 var(--display); font-variant-numeric: tabular-nums; color: var(--ink); letter-spacing: -.01em; }
