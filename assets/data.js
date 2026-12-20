@@ -1,7 +1,7 @@
 /* Datos del viaje. Es la única fuente: edita aquí horas, notas o sitios.
    stops: sitios del tramo, en orden (claves de PLACES).
    mode: cómo se llega desde el sitio anterior: walk | drive | taxi.
-   status: booked (reservado) | pending (por reservar) | optional | time (hora comunicada).
+   status: booked (reservado) | optional | time (hora comunicada).
    sleep: hotel de esa noche (clave de PLACES) o null. */
 
 window.PLACES = {
@@ -57,8 +57,8 @@ window.TRIP = {
     { status: "booked",  when: "Sáb 2 · 15:30", what: "Río Grande", detail: "Comida · 5 personas", day: 2 },
     { status: "booked",  when: "Dom 3 · 11:00", what: "Real Alcázar", detail: "Entrada por la Puerta del León", day: 3 },
     { status: "time",    when: "Dom 3 · 16:00", what: "Catedral y Giralda", detail: "Hora comunicada", day: 3 },
-    { status: "pending", when: "Lun 4 · 14:00", what: "Las Corchuelas", detail: "Mesa para 4 · llamar al hotel", day: 4 },
-    { status: "pending", when: "Lun 4 · 17:30", what: "Bodyna Spa", detail: "Circuito para 4 adultos", day: 4 },
+    { status: "booked", when: "Lun 4 · 14:00", what: "Las Corchuelas", detail: "Comida · 4 personas", day: 4 },
+    { status: "booked", when: "Lun 4 · 17:30", what: "Bodyna Spa", detail: "Circuito · 4 adultos", day: 4 },
   ],
 
   days: [
@@ -143,7 +143,6 @@ window.TRIP = {
       n: 4, sleep: "h_caceres", dow: "Lun", date: "2027-01-04", city: "Sevilla → Cáceres",
       title: "Comida y spa en Cáceres",
       lede: "Traslado temprano para llegar a comer y dejar la tarde entera al hotel-spa.",
-      alert: "Llamad al hotel: la habitación no incluye la mesa en Las Corchuelas (14:00–14:30) ni los 4 accesos al Bodyna Spa.",
       items: [
         { t: "Temprano", title: "Vuestra hija vuelve a Madrid",
           note: "Por su cuenta, para trabajar por la tarde. Confirmar billete y transporte." },
@@ -153,12 +152,12 @@ window.TRIP = {
           note: "Ruta de la Plata." },
         { t: "13:00", e: "14:00", title: "Hospes Palacio de Arenales", stops: ["h_caceres"],
           note: "Aparcar y dejar equipaje. Check-in desde las 15:00." },
-        { t: "14:00", e: "15:30", title: "Las Corchuelas", stops: ["h_caceres"], status: "pending", gf: true,
-          note: "Restaurante del hotel, almuerzo de 13:30 a 16:00. Confirmar mesa." },
+        { t: "14:00", e: "15:30", title: "Las Corchuelas", stops: ["h_caceres"], status: "booked", gf: true,
+          note: "Restaurante del hotel. Mesa para 4." },
         { t: "15:30", e: "17:00", title: "Habitaciones y descanso", stops: ["h_caceres"],
           note: "Pasear por la finca o tomar algo. Nada obligatorio." },
-        { t: "17:30", e: "18:30", title: "Bodyna Spa", stops: ["h_caceres"], status: "pending",
-          note: "El lunes abre de 17:00 a 21:00. También valen 18:00 o 19:00." },
+        { t: "17:30", e: "18:30", title: "Bodyna Spa", stops: ["h_caceres"], status: "booked",
+          note: "Circuito para 4 adultos. El lunes abre de 17:00 a 21:00." },
         { t: "19:00", title: "Noche tranquila", stops: ["h_caceres"],
           note: "Cena en el hotel o, si apetece, taxi al centro." },
       ],

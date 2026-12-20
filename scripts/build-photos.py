@@ -6,7 +6,7 @@ Los originales (descargados de Wikimedia Commons a 1600 px de ancho para
 banners y 1000 px para lugares) se llaman <slug>.jpg dentro de ese directorio.
 """
 import io, json, os, sys
-from PIL import Image, ImageEnhance
+from PIL import Image, ImageEnhance, ImageFilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "assets", "photos")
@@ -53,18 +53,23 @@ def crop(im, size, pos):
     return im.crop((x, y, x + W, y + H))
 
 os.makedirs(OUT, exist_ok=True)
-photos, md, total = {}, ["# Fuentes de las fotografías", "",
+photos, md = {}, ["# Fuentes de las fotografías", "",
     "Todas las imágenes proceden de Wikimedia Commons y se han recortado y entonado "
     "(saturación x0,88, brillo x0,98). Las licencias exigen atribución; las CC BY-SA "
     "exigen además compartir las adaptaciones con la misma licencia.", ""]
+total = 0
 for key, slug, kind, title, pos, alt, author, lic in M:
     size, q, budget = SPEC[kind]
     im = Image.open(os.path.join(SRC, slug + ".jpg")).convert("RGB")
     im = tone(crop(im, size, pos))
+    # si se pasa del presupuesto: primero baja calidad hasta 55, luego suaviza un poco el detalle fino
+    blur = 0.0
     while True:
-        buf = io.BytesIO(); im.save(buf, "WEBP", quality=q, method=6)
-        if buf.tell() <= budget or q <= 40: break
-        q -= 3
+        out_im = im.filter(ImageFilter.GaussianBlur(blur)) if blur else im
+        buf = io.BytesIO(); out_im.save(buf, "WEBP", quality=q, method=6)
+        if buf.tell() <= budget or (q <= 55 and blur >= 1.2): break
+        if q > 55: q -= 3
+        else: blur += 0.3
     fn = f"{slug}.webp"
     open(os.path.join(OUT, fn), "wb").write(buf.getvalue()); total += buf.tell()
     page = C + title.replace(" ", "_")

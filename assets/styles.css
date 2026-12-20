@@ -5,7 +5,7 @@
 :root {
   --bg: #ffffff; --bg-2: #fafafa; --surface: #ffffff; --sunk: #f5f5f4; --hover: #f6f6f5;
   --line: #ebebe9; --line-2: #dcdcd9;
-  --text: #1f1a15; --ink: #17130f; --ink-2: #3f372e; --muted: #6a6762; --faint: #918e88;
+  --text: #1f1a15; --ink: #17130f; --ink-2: #3f372e; --muted: #1f1a15; --faint: #2b2621;
   --accent: #c4622d; --accent-2: #a14c1d; --accent-soft: #f8e9df;
   --blue: #1f5ea6; --blue-soft: #e6eef8; --olive: #55702a;
   --btn: #17130f; --btn-text: #ffffff; --btn-hover: #2e2721;
@@ -25,7 +25,7 @@
   :root {
     --bg: #14110e; --bg-2: #181410; --surface: #1d1915; --sunk: #241f1a; --hover: #29231d;
     --line: rgba(255, 238, 214, .09); --line-2: rgba(255, 238, 214, .16);
-    --text: #eee7dc; --ink: #f8f2e9; --ink-2: #d5ccbf; --muted: #a99e90; --faint: #807669;
+    --text: #eee7dc; --ink: #f8f2e9; --ink-2: #d5ccbf; --muted: #eee7dc; --faint: #ddd4c7;
     --accent: #e08a55; --accent-2: #eea377; --accent-soft: rgba(224, 138, 85, .14);
     --blue: #80b1e8; --blue-soft: rgba(128, 177, 232, .14); --olive: #a7c26c;
     --btn: #eee7dc; --btn-text: #14110e; --btn-hover: #ffffff;
@@ -277,6 +277,9 @@ button.lrow:hover { background: var(--hover); }
 .mbtn .ic { width: 16px; height: 16px; }
 .mbtn.fit { top: 12px; left: 12px; }
 .mbtn.size { display: none; }
+.mbtn.hotel { top: 12px; right: 12px; text-decoration: none; background: var(--btn); color: var(--btn-text); max-width: calc(100% - 200px); }
+.mbtn.hotel:hover { background: var(--btn-hover); }
+.mbtn.hotel span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mbtn[hidden] { display: none; }
 
 /* ---------- mobile first adjustments ---------- */
@@ -298,6 +301,7 @@ button.lrow:hover { background: var(--hover); }
   .mbtn.size { display: inline-flex; right: 10px; bottom: 10px; }
   .app.big .mbtn.size .ic { transform: rotate(180deg); }
   .mbtn.fit { top: 10px; left: 10px; }
+  .mbtn.hotel { top: 10px; right: 10px; max-width: calc(100% - 190px); }
   .leaflet-control-attribution { font-size: 9px; }
 
   .col { padding: 0 16px; }
@@ -334,3 +338,11 @@ button.lrow:hover { background: var(--hover); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; scroll-behavior: auto !important; }
 }
+
+/* viñetas cortas */
+.bul { list-style: none; margin: 0; padding: 0; }
+.bul li { position: relative; padding-left: 14px; }
+.bul li + li { margin-top: 2px; }
+.bul li::before { content: ""; position: absolute; left: 1px; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.banner.has-photo .bul li::before { background: #fff; }
+.look > b { display: block; margin-bottom: 2px; }

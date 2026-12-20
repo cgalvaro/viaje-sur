@@ -161,15 +161,30 @@
       <div class="bn-inner">
         <p class="kicker">${ICON.cal}<span>${esc(kicker)}</span></p>
         <h1>${esc(title)}</h1>
-        ${lead ? `<p class="lead">${esc(lead)}</p>` : ""}
+        ${lead ? bullets(lead, "lead") : ""}
       </div>
     </header>`;
   };
+  // Texto → viñetas cortas: parte por punto y coma y por frases.
+  const parts = (t) => String(t || "").split(/;\s+|\.\s+(?=[A-ZÁÉÍÓÚÑ¿¡0-9])/).map((x) => x.trim().replace(/\.$/, "")).filter(Boolean).map((x) => x[0].toUpperCase() + x.slice(1));
+  const bullets = (t, cls = "") => { const a = parts(t); return a.length > 1 ? `<ul class="bul ${cls}">${a.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="${cls}">${esc(a[0] || "")}</p>`; };
   const facts = (list) => `<dl class="facts n${list.length}" style="--n:${list.length}">${list.map(([k, v, cls]) => `<div class="fact"><dt>${esc(k)}</dt><dd class="${cls || ""}">${esc(v)}</dd></div>`).join("")}</dl>`;
   const st = (cls, text) => `<span class="st s-${cls}">${esc(text)}</span>`;
 
   /* --- resumen del viaje --- */
+  // Acceso fijo al hotel del día: un toque abre la ruta en Google Maps desde donde estéis.
+  const hotelBtn = $("#hotel");
+  const setHotel = (d) => {
+    const k = d && (d.sleep || DAYS.find((x) => x.n === d.n - 1)?.sleep);
+    hotelBtn.hidden = !k;
+    if (!k) return;
+    hotelBtn.href = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(PLACES[k].q)}`;
+    hotelBtn.querySelector("span").textContent = PLACES[k].name;
+    hotelBtn.setAttribute("aria-label", `Ir al hotel: ${PLACES[k].name}`);
+  };
+
   function renderAll() {
+    setHotel(null);
     const km = Object.entries(ROUTES).reduce((s, [k, r]) => {
       const [dn, i] = k.split("-").map(Number);
       return TRIP.days.find((d) => d.n === dn)?.items[i]?.mode === "drive" ? s + r.m : s;
@@ -186,7 +201,7 @@
         <div class="tc-body">
           <span class="tc-k">${esc(`${d.dow} ${d.n} ene · ${d.city}`)}</span>
           <h3>${esc(d.title)}</h3>
-          ${today?.n === d.n ? st("now", "Hoy") : pend ? st("pending", "Falta reservar") : `<p>${esc(d.lede)}</p>`}
+          ${today?.n === d.n ? st("now", "Hoy") : pend ? st("pending", "Falta reservar") : `<p>${esc(parts(d.lede).join(" · "))}</p>`}
         </div>
         <span class="tc-go">${ICON.chev}</span>
       </a>`;
@@ -277,6 +292,7 @@
 
   /* --- día --- */
   function renderDay(d) {
+    setHotel(d);
     const { cur, next } = nowNext(d);
     const thumbKey = (it) => it.stops.find((k) => photo(k));
     const itemHtml = (it, j, arr) => {
@@ -307,9 +323,9 @@
         <div class="body">
           <h3>${n && it.stops.length === 1 ? `<i class="n${PLACES[k].hotel ? " h" : ""}" aria-hidden="true">${n}</i>` : ""}<span>${esc(it.title)}</span></h3>
           ${it.drive ? `<p class="road">${esc(it.drive.split(" · ")[0])}</p>` : ""}
-          <p class="desc">${esc(it.note)}</p>
+          ${bullets(it.note, "desc")}
           ${via}
-          ${it.look ? `<p class="look"><b>Qué ver:</b> ${esc(it.look)}</p>` : ""}
+          ${it.look ? `<div class="look"><b>Qué ver</b>${bullets(it.look)}</div>` : ""}
           ${sts.length ? `<div class="sts">${sts.join("")}</div>` : ""}
         </div>
         ${tk ? `<span class="thumb" data-ph>${img(photo(tk))}</span>` : ""}
