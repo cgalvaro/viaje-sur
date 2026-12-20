@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sur · Córdoba, Sevilla y Cáceres · 1–5 enero 2027</title>
+<meta name="description" content="Plan día a día del viaje a Córdoba, Sevilla y Cáceres, con mapa, horas y rutas.">
+<meta name="theme-color" content="#fbf8f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14110e" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2317130f'/%3E%3Cpath d='M10.5 24.5V15a5.5 5.5 0 0 1 11 0v9.5' fill='none' stroke='%23fffdf9' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M7.5 24.5h17' stroke='%23c4622d' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;650&family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#view">Saltar al plan</a>
+
+<header class="top">
+  <div class="bar">
+    <a class="mark" href="#resumen" aria-label="Sur · resumen del viaje">
+      <svg class="brand" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="9" class="b-bg"/>
+        <path d="M10.5 24.5V15a5.5 5.5 0 0 1 11 0v9.5" class="b-arch"/>
+        <path d="M7.5 24.5h17" class="b-floor"/>
+      </svg>
+      <span class="nm">Sur</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Días del viaje"></nav>
+    <span class="pill" id="when"></span>
+  </div>
+</header>
+
+<div class="app" id="app">
+  <main class="col" id="col">
+    <div id="view" tabindex="-1"></div>
+    <footer class="foot">
+      <p>Horarios y trayectos orientativos. Mirad el tráfico antes de salir.</p>
+      <p><a href="assets/photos/SOURCES.md" target="_blank" rel="noopener">Créditos de las fotos</a> · Mapa: OpenFreeMap y OpenStreetMap</p>
+    </footer>
+  </main>
+
+  <aside class="mapcol" id="mapcol" aria-label="Mapa">
+    <div class="mapcard">
+      <div id="map"></div>
+      <button class="mbtn fit" id="fit" type="button" hidden>
+        <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 5.5v-3h3M10.5 2.5h3v3M13.5 10.5v3h-3M5.5 13.5h-3v-3"/></svg>
+        <span>Ver todo el día</span>
+      </button>
+      <button class="mbtn size" id="size" type="button" aria-expanded="false" aria-label="Ampliar o reducir el mapa">
+        <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M3.5 9L8 13.5 12.5 9"/></svg>
+        <span>Ampliar</span>
+      </button>
+    </div>
+  </aside>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/routes.js"></script>
+<script src="assets/photos.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
