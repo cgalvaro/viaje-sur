@@ -226,7 +226,7 @@
     };
 
     view.innerHTML = `
-      ${banner("day-all", `${TRIP.dates} · en coche desde Madrid`, "Córdoba, Sevilla y Cáceres", "Cinco días por el sur: Año Nuevo en Córdoba, dos noches en Sevilla y spa en Cáceres antes de volver.")}
+      ${banner("day-all", `${TRIP.dates} · en coche desde Villaviciosa de Odón`, "Córdoba, Sevilla y Cáceres", "Cinco días por el sur: Año Nuevo en Córdoba, dos noches en Sevilla y spa en Cáceres antes de volver.")}
       ${t ? `<div class="lift">${nowCard(today, t, true)}</div>` : ""}
       ${pending.length ? `<div class="callout">${ICON.alert}<span><b>Falta reservar:</b> ${pending.map((p) => `${esc(p.what)} (${esc(p.when.split(" · ")[1])})`).join(" y ")}, el lunes 4. Llamad al Hospes Palacio de Arenales.</span></div>` : ""}
       <section class="sec"><div class="sec-h"><h2>Plan por días</h2><span>Tocad un día</span></div>
@@ -260,7 +260,7 @@
       }).addTo(layer);
       if (day) m.on("click", () => { location.hash = `#dia-${day}`; });
     };
-    city("madrid", "Madrid", "ida y vuelta");
+    city("madrid", "Villaviciosa de Odón", "ida y vuelta");
     city("h_cordoba", "Córdoba", "vie 1", 1);
     city("h_sevilla", "Sevilla", "sáb 2 – dom 3", 2);
     city("h_caceres", "Cáceres", "lun 4", 4);

@@ -5,7 +5,7 @@
    sleep: hotel de esa noche (clave de PLACES) o null. */
 
 window.PLACES = {
-  madrid:      { name: "Madrid", q: "Madrid", ll: [40.4168, -3.7038] },
+  madrid:      { name: "Villaviciosa de Odón", q: "Villaviciosa de Odón, Madrid", ll: [40.3572, -3.9003] },
 
   h_cordoba:   { name: "Hotel Mezquita Center", q: "Hotel Mezquita Center, Bulevar Hernán Ruiz 4, Córdoba", ll: [37.88649, -4.78946], hotel: true },
   victoria:    { name: "Jardines de la Victoria", q: "Jardines de la Victoria, Córdoba", ll: [37.88380, -4.78548] },
@@ -177,7 +177,7 @@ window.TRIP = {
       ],
     },
     {
-      n: 5, sleep: null, dow: "Mar", date: "2027-01-05", city: "Cáceres → Madrid",
+      n: 5, sleep: null, dow: "Mar", date: "2027-01-05", city: "Cáceres → Villaviciosa de Odón",
       title: "Mañana libre y vuelta",
       lede: "Sin visitas obligatorias: desayuno, descanso y, si apetece, un paseo corto.",
       items: [
@@ -189,8 +189,8 @@ window.TRIP = {
           note: "En coche o taxi. O quedarse en la finca." },
         { t: "11:10", e: "11:45", title: "Plaza de Santa María", stops: ["stamaria"], mode: "walk", status: "optional",
           note: "A dos minutos a pie, en la ciudad monumental." },
-        { t: "12:00", e: "15:45", title: "Cáceres → Madrid", stops: ["madrid"], mode: "drive", from: "h_caceres", drive: "A-58 y A-5 · ~300 km · 3 – 3 h 30",
-          note: "Por Trujillo. Llegada hacia las 15:30–16:15." },
+        { t: "12:00", e: "15:30", title: "Vuelta a Villaviciosa de Odón", stops: ["madrid"], mode: "drive", from: "h_caceres", drive: "A-58 y A-5 · ~290 km · unos 3 h",
+          note: "Por Trujillo. Llegada hacia las 15:00–15:45." },
       ],
     },
   ],
