@@ -17,6 +17,7 @@
     cal: ic('<rect x="2.5" y="3.5" width="11" height="10" rx="2"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/>'),
     chev: ic('<path d="M6 3.5L10.5 8 6 12.5"/>'),
     bed: ic('<path d="M1.5 12.5v-8M1.5 10h13v2.5M14.5 10V8.5a2 2 0 0 0-2-2H7v3.5"/><circle cx="4.3" cy="8" r="1.3"/>'),
+    nav: ic('<path d="M13.5 2.5l-4.2 11-2-4.8-4.8-2z"/>'),
     alert: ic('<circle cx="8" cy="8" r="6.2"/><path d="M8 4.8v3.6M8 10.9v.1"/>'),
   };
   const STATUS = { booked: "Reservado", pending: "Por reservar", optional: "Opcional", time: "Hora fijada" };
@@ -316,7 +317,11 @@
         const primary = (cur && cur.i === it.i) || (next && next.i === it.i);
         acts.push(`<a class="btn${primary ? " primary" : ""}" href="${gm.dir(it.legKeys, it.mode)}" target="_blank" rel="noopener">${ICON.route}<span>Cómo llegar<small class="wrap">${esc(how)}${meta ? ` · ${esc(meta)}` : ""}</small></span></a>`);
       }
-      if (k && !same) acts.push(`<a class="btn maps" href="${gm.place(k)}" target="_blank" rel="noopener">${ICON.pin}<span>Maps<small>${esc(PLACES[k].name)}</small></span></a>`);
+      if (it.legKeys && it.mode === "drive") {
+        const dest = PLACES[it.stops.at(-1)];
+        acts.push(`<a class="btn maps waze" href="https://waze.com/ul?ll=${dest.ll[0]},${dest.ll[1]}&navigate=yes" target="_blank" rel="noopener" aria-label="Abrir en Waze: ${esc(dest.name)}">${ICON.nav}<span>Waze<small>${esc(dest.name)}</small></span></a>`);
+      }
+      if (k && !same && !(it.legKeys && it.mode === "drive")) acts.push(`<a class="btn maps" href="${gm.place(k)}" target="_blank" rel="noopener">${ICON.pin}<span>Maps<small>${esc(PLACES[k].name)}</small></span></a>`);
       const tk = same ? null : thumbKey(it);
       const tm = toMin(it.t) == null ? `<span class="time word"><b>${esc(it.t)}</b></span>` : `<span class="time"><b>${esc(it.t)}</b>${it.e ? `<small>${esc(it.e)}</small>` : ""}</span>`;
       const via = it.stops.length > 1 ? `<p class="via">${it.stops.map((s) => `<span><i class="n${PLACES[s].hotel ? " h" : ""}">${d.num.get(s)}</i>${esc(PLACES[s].name)}</span>`).join("")}</p>` : "";
